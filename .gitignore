@@ -51,8 +51,11 @@ Thumbs.db
 # Django Migrations
 sistema_fcc_api/migrations
 
-# SQL Config
-#*.cnf
+# Local database and SQL config - do not commit
+*.sqlite3
+db.sqlite3
+*.cnf
+my.cnf
 
 # Upload data
 /uploadData
