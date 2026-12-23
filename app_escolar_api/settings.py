@@ -4,10 +4,13 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Clave secreta fija (solo para proyecto escolar, no producción real)
-SECRET_KEY = '-_&+lsebec(whhw!%n@ww&1j=4-^j_if9x8$q778+99oz&!ms2'
+# La clave se lee del entorno; en local, define DJANGO_SECRET_KEY en tu .env
+# (que ya esta en .gitignore). Nunca escribirla en el codigo.
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-insecure-key")
 
 # Mantén DEBUG en True si quieres ver errores fácilmente
-DEBUG = True
+# DEBUG solo en local: DJANGO_DEBUG=1
+DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 
 # Hosts permitidos: incluye Render y Vercel
 ALLOWED_HOSTS = [
